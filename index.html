@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selah 재정 점검 설문지</title>
+  <style>
+    :root{
+      --bg: #f6f4ee;
+      --card: #fffdf8;
+      --text: #2f352c;
+      --sub: #6f7768;
+      --line: #dde4d7;
+
+      --primary: #8faa8b;
+      --primary-dark: #6f8a6d;
+      --primary-soft: #eef4ea;
+
+      --accent: #e8b36b;
+      --accent-soft: #fbf1e3;
+
+      --note-bg: #fff3df;
+      --note-text: #7a5a22;
+
+      --scripture-bg: #f3f7ef;
+      --scripture-line: #9bb18f;
+
+      --danger-soft: #f8ece8;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .wrap {
+      max-width: 840px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 8px 28px rgba(80, 90, 70, 0.08);
+      border: 1px solid #f0eee7;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 32px;
+      color: var(--primary-dark);
+      line-height: 1.3;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      color: var(--primary-dark);
+      line-height: 1.4;
+    }
+
+    p {
+      line-height: 1.75;
+      margin: 0 0 12px;
+    }
+
+    .sub {
+      color: var(--sub);
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #8a5d1e;
+      font-size: 13px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .scale {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .scale span {
+      font-size: 13px;
+      color: var(--sub);
+      background: #f7f8f4;
+      border: 1px solid var(--line);
+      padding: 7px 10px;
+      border-radius: 999px;
+    }
+
+    .question {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .qnum {
+      color: var(--primary-dark);
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    .qtext {
+      font-weight: 600;
+      line-height: 1.65;
+      margin-bottom: 12px;
+    }
+
+    .options {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .options label {
+      cursor: pointer;
+    }
+
+    .options input {
+      display: none;
+    }
+
+    .options span {
+      display: inline-block;
+      min-width: 42px;
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      transition: all .18s ease;
+      font-weight: 600;
+    }
+
+    .options label:hover span {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .options input:checked + span {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(143, 170, 139, 0.25);
+    }
+
+    .helper {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--sub);
+    }
+
+    .btn {
+      width: 100%;
+      border: 0;
+      border-radius: 16px;
+      padding: 17px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      cursor: pointer;
+      margin-top: 24px;
+      box-shadow: 0 8px 20px rgba(143, 170, 139, 0.22);
+    }
+
+    .btn:hover {
+      opacity: .95;
+    }
+
+    .result-box {
+      display: none;
+    }
+
+    .result-pill {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--primary-dark);
+      color: #fff;
+      font-size: 13px;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 18px 0 20px;
+    }
+
+    .score-item {
+      background: var(--primary-soft);
+      border-radius: 18px;
+      padding: 18px 14px;
+      text-align: center;
+    }
+
+    .score-item .label {
+      font-size: 14px;
+      color: var(--sub);
+    }
+
+    .score-item strong {
+      display: block;
+      font-size: 30px;
+      margin: 8px 0 2px;
+      color: var(--primary-dark);
+      line-height: 1;
+    }
+
+    .score-item small {
+      color: var(--sub);
+      font-size: 12px;
+    }
+
+    .section-box {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: #fafaf7;
+      border: 1px solid #ecebe3;
+    }
+
+    .section-box h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: var(--primary-dark);
+    }
+
+    .note {
+      background: var(--note-bg);
+      color: var(--note-text);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-top: 16px;
+      line-height: 1.7;
+    }
+
+    .scripture {
+      background: var(--scripture-bg);
+      border-left: 4px solid var(--scripture-line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      line-height: 1.75;
+    }
+
+    .closing {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #f8f7f2;
+      color: var(--text);
+      font-weight: 600;
+      line-height: 1.7;
+    }
+
+    .warning {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--danger-soft);
+      color: #7f4d42;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 680px) {
+      .wrap { margin: 20px auto; padding: 14px; }
+      .card { padding: 20px; border-radius: 18px; }
+      h1 { font-size: 27px; }
+      h2 { font-size: 23px; }
+      .score-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <span class="badge">Selah 재정 점검</span>
+      <h1>나는 어떤 기준으로 재정을 다루고 있을까?</h1>
+      <p class="sub">부를 향한 내 마음을 <strong>책임 · 누림 · 나눔</strong>의 관점에서 점검하는 재정 진단</p>
+      <p>
+        이 설문은 지금 내 마음이 어디로 기울어져 있는지 점검하기 위한 것이에요.
+        가장 솔직한 마음으로 응답해주세요.
+      </p>
+      <div class="scale">
+        <span>1 전혀 아니다</span>
+        <span>2 별로 아니다</span>
+        <span>3 보통이다</span>
+        <span>4 그렇다</span>
+        <span>5 매우 그렇다</span>
+      </div>
+    </div>
+
+    <form id="surveyForm" class="card"></form>
+    <div id="warning" class="warning">모든 문항에 응답해주세요.</div>
+    <div id="resultBox" class="card result-box"></div>
+
+    <!-- 구글시트 전송용 -->
+    <iframe name="hiddenFrame" style="display:none;"></iframe>
+    <form id="sheetForm" method="POST" target="hiddenFrame" style="display:none;">
+      <input type="hidden" name="timestamp" />
+      <input type="hidden" name="resultKey" />
+      <input type="hidden" name="resultTitle" />
+      <input type="hidden" name="responsibility" />
+      <input type="hidden" name="enjoyment" />
+      <input type="hidden" name="giving" />
+      <input type="hidden" name="totalScore" />
+      <input type="hidden" name="answersJson" />
+    </form>
+  </div>
+
+  <script>
+    // 구글 Apps Script 웹앱 URL 넣기
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwBgeaBH7qCAfcu3ekuitwHzllnbJJcE9BwN-zuwXed2VanamzQl7ht_L-Zvo5YmIoGOA/exec";
+
+    const questions = [
+      "나는 돈을 더 벌고 싶은 이유에 삶의 안정이 포함되어 있다.",
+      "나는 필요한 것을 살 때도 괜히 죄책감을 느낄 때가 많다.",
+      "나는 형편이 넉넉해지면 누군가를 돕는 데도 더 쓰고 싶다.",
+      "나는 돈 문제를 미루기보다 정리하려고 하는 편이다.",
+      "기분이 힘들 때 소비가 위로가 될 때가 많다.",
+      "내 재정 안에는 흘려보냄과 나눔의 기준도 필요하다고 생각한다.",
+      "돈은 내 삶과 가정을 지키는 데 필요한 자원이라고 생각한다.",
+      "내가 수고한 열매를 감사함으로 누리는 것도 중요하다고 생각한다.",
+      "돈이 많아질수록 책임도 함께 커진다고 생각한다.",
+      "불안할수록 소비보다 먼저 내 재정 상태를 점검하려고 한다.",
+      "돈을 쓰고 나면 ‘이 정도 누려도 되나?’ 싶은 마음에 자주 묶인다.",
+      "돈은 결국 내가 원하는 대로 쓰면 되는 내 것이라고 생각한다.",
+      "나는 수입과 지출을 감정적으로 쓰기보다 의식적으로 관리하려고 한다.",
+      "삶을 건강하게 돕는 소비는 필요하다고 생각한다.",
+      "나눔은 내 삶이 완전히 안정된 다음에 생각해도 된다고 느낀다.",
+      "나는 돈 문제를 피하지 않고 직면하는 편이다.",
+      "절약만큼이나 건강한 기쁨을 누리는 것도 중요하다고 생각한다.",
+      "돈은 붙잡는 대상이라기보다 맡겨진 자원에 가깝다고 생각한다."
+    ];
+
+    const resultTypes = {
+      balanced_growth: {
+        title: "균형 성장형",
+        summary: "책임, 누림, 나눔의 균형이 비교적 건강하게 잡혀 있는 상태",
+        description: "당신은 돈을 두려워하지도, 붙잡지도 않으려는 건강한 방향에 가까워요. 책임 있게 감당하려는 마음도 있고, 하나님이 주신 것을 감사함으로 누릴 줄도 알고, 흘려보내야 한다는 감각도 있어요. 이런 균형은 우연히 생기지 않아요. 하나님이 넉넉하게 하시는 이유는 결국 선한 일을 더 넉넉히 감당하게 하시기 위함이라는 관점이 당신 안에 어느 정도 자리 잡고 있다는 뜻이에요. 이제 중요한 건 이 균형을 실제 습관으로 굳히는 것입니다.",
+        coaching: "이번 달에는 소비, 저축, 나눔 중 하나를 숫자로 정해보세요. 예: 생활비 점검 1회, 기쁨을 위한 소비 예산 1개, 나눔 항목 1개.",
+        meditation: "하나님은 우리를 돈에 끌려가는 사람으로 부르신 것이 아니라, 맡겨진 것을 바르게 다루는 사람으로 부르십니다. 넉넉함은 끝이 아니라 흘려보냄의 시작이에요.",
+        scriptures: [
+          "하나님이 능히 모든 은혜를 너희에게 넘치게 하시나니 이는 너희로 모든 일에 항상 모든 것이 넉넉하여 모든 착한 일을 넘치게 하게 하려 하심이라 고린도후서 9:8 — 하나님이 넉넉하게 하시는 목적은 착한 일을 넘치게 하게 하심이라는 방향을 붙드세요."
+        ]
+      },
+      responsibility_overload: {
+        title: "책임 과부하형",
+        summary: "책임감은 크지만 돈이 점점 짐처럼 느껴질 수 있는 상태",
+        description: "당신은 돈을 가볍게 보지 않는 사람이에요. 책임감도 크고 현실 감각도 있어요. 그런데 그 책임이 너무 커지면 돈이 자원이 아니라 짐처럼 느껴질 수 있습니다. 잘 감당해야 한다는 마음은 크지만, 그 안에 기쁨과 흐름이 줄어들면 돈은 은혜가 아니라 압박이 됩니다. 성경은 맡겨진 삶을 성실히 감당하라고 하지만, 무거운 짐을 홀로 메고 버티라고 말하지는 않아요. 하나님은 압박 속에 몰아넣는 분이 아니라, 쉼을 주시고 다시 바른 질서를 세우게 하시는 분입니다.",
+        coaching: "한 달 예산표를 만들되, 기쁨을 위한 항목과 작은 나눔 항목도 함께 넣어보세요. 책임만이 아니라 여백도 계획 안에 넣는 것이 중요합니다.",
+        meditation: "책임은 중요하지만, 책임만 남으면 마음이 메마를 수 있어요. 하나님 앞에서 잘 감당하는 삶에는 쉼과 기쁨도 포함됩니다.",
+        scriptures: [
+          "네가 이 세대에 부한 자들을 명하여 마음을 높이지 말고 정함이 없는 재물에 소망을 두지 말고 오직 우리에게 모든 것을 후히 주사 누리게 하시는 하나님께 두며 디모데전서 6:17 — 하나님은 모든 것을 후히 주사 누리게 하시는 분임을 기억하세요."
+        ]
+      },
+      enjoyment_guilt: {
+        title: "누림 죄책감형",
+        summary: "누리는 것 자체에 불편함과 죄책감을 자주 느끼는 상태",
+        description: "당신은 함부로 쓰지 않으려는 사람이고, 그만큼 진지해요. 그런데 그 진지함이 지나치면 누리는 것 자체를 불편해하게 됩니다. 열심히 일하고도 제대로 누리지 못하고, 필요한 소비 앞에서도 괜히 스스로를 검열할 수 있어요. 성경은 사람이 수고함으로 얻은 몫을 누리는 것도 하나님이 주신 선물이라고 말합니다. 그러니까 감사함으로 받는 기쁨까지 죄책감으로 바꾸지는 않아도 됩니다. 당신에게 필요한 건 더 참는 것이 아니라, 하나님 앞에서 건강하게 누리는 연습이에요.",
+        coaching: "이번 주에는 ‘죄책감 없는 감사 소비’ 한 가지를 정해보세요. 꼭 필요하거나 삶을 건강하게 돕는 지출을 선택하고, 소비 후 자책 대신 감사 문장을 함께 적어보세요.",
+        meditation: "절제는 필요하지만, 감사함으로 누리는 기쁨까지 닫아버릴 필요는 없어요. 하나님이 주신 것을 바르게 누리는 것도 성숙의 일부입니다.",
+        scriptures: [
+          "어떤 사람에게든지 하나님이 재물과 부요를 주사 능히 누리게 하시며 분복을 받아 수고함으로 즐거워하게 하신 것은 하나님의 선물이라 전도서 5:19 — 수고의 열매를 누리는 것을 하나님이 주신 복으로 받아들이는 훈련이 필요합니다."
+        ]
+      },
+      enjoyment_bias: {
+        title: "누림 편향형",
+        summary: "기쁨과 자유를 중시하지만 기준이 약해 흔들릴 수 있는 상태",
+        description: "당신은 삶의 기쁨을 중요하게 여겨요. 그것 자체는 잘못이 아닙니다. 문제는 누림이 기준 없이 커질 때, 소비가 자유가 아니라 감정 조절 수단이 된다는 거예요. 성경은 지혜로운 사람의 집에는 귀한 보배가 있다고 말하고, 무엇을 세우기 전에 먼저 헤아려 보라고 합니다. 진짜 자유는 마음 가는 대로 쓰는 데 있지 않고, 방향을 알고 쓰는 데 있어요. 당신에게 필요한 건 즐거움을 버리는 것이 아니라, 즐거움을 지켜줄 질서를 세우는 것입니다.",
+        coaching: "‘기분 따라 쓰는 소비’와 ‘의미 있게 쓰는 소비’를 구분해 기록해보세요. 소비 전 10초 멈춤 질문 하나만 넣어도 기준이 생깁니다: ‘이건 나를 살리는 지출인가, 달래는 지출인가?’",
+        meditation: "누림은 나쁜 것이 아니지만, 방향 없는 누림은 결국 나를 더 흔들 수 있어요. 질서는 자유를 막는 것이 아니라 지켜주는 울타리입니다.",
+        scriptures: [
+          "지혜 있는 자의 집에는 귀한 보배와 기름이 있으나 미련한 자는 이것을 다 삼켜 버리느니라 잠언 21:20 — 지혜로운 사람은 귀한 보배를 간직한다는 말씀처럼, 남김의 감각을 길러보세요."
+        ]
+      },
+      giving_idealism: {
+        title: "나눔 이상형",
+        summary: "흘려보내고 싶은 마음은 크지만 기반이 약해 지속성이 흔들릴 수 있는 상태",
+        description: "당신은 돈을 붙들기보다 흘려보내고 싶어 하는 사람이에요. 그 마음은 정말 귀합니다. 하지만 책임의 기반이 약하면 나눔도 오래가기 어렵습니다. 성경은 씨 뿌리는 자에게 씨와 양식을 주시는 하나님을 말해요. 즉, 흘려보냄도 기반이 있어야 계속 이어집니다. 내 삶이 계속 흔들리면 나눔도 결국 지치게 됩니다. 하나님은 무너진 상태로 다 퍼주라고 하시는 분이 아니라, 먼저 견고하게 세우시고 그다음 넉넉히 흘려보내게 하시는 분입니다.",
+        coaching: "월 수입 안에서 무너지지 않는 범위의 나눔 비율이나 기준을 먼저 세워보세요. 좋은 마음을 오래 가게 만드는 것은 구조입니다.",
+        meditation: "좋은 마음만으로는 오래가기 어렵습니다. 하나님은 마음뿐 아니라 질서까지 세워서 오래 흘려보내게 하십니다.",
+        scriptures: [
+          "내가 너로 큰 민족을 이루고 네게 복을 주어 네 이름을 창대케 하리니 너는 복의 근원이 될찌라 창 12:2 — 하나님은 우리를 먼저 복을 받고 그 복을 흘려보내는 사람으로 부르십니다."
+        ]
+      },
+      reset_alignment: {
+        title: "기준 재정렬형",
+        summary: "돈을 대하는 기준이 아직 선명하게 정리되지 않은 상태",
+        description: "당신은 지금 돈에 대한 기준을 다시 세우는 시기를 지나고 있을 가능성이 커요. 어떤 때는 책임이 앞서고, 어떤 때는 죄책감이 올라오고, 또 어떤 때는 누림과 나눔 사이에서 흔들릴 수 있습니다. 하지만 이건 실패라기보다, 하나님이 생각을 새롭게 하시는 과정일 수 있어요. 성경은 이 세대를 본받지 말고 마음을 새롭게 함으로 변화를 받으라고 말합니다. 그러니 지금 필요한 건 자책이 아니라 재정렬이에요. 기준이 서면 감정도 따라옵니다.",
+        coaching: "기준 문장 하나를 세워보세요. 예: ‘나는 돈을 두려워하지 않고, 맡겨진 자원으로 다룬다.’ 이 문장을 한 주간 소비 판단의 기준으로 사용해보세요.",
+        meditation: "혼란은 끝이 아니라 정렬의 시작이에요. 하나님은 기준 없는 불안을 새로움으로 이끄시는 분입니다.",
+        scriptures: [
+          "너희는 이 세대를 본받지 말고 오직 마음을 새롭게 함으로 변화를 받아 하나님의 선하시고 기뻐하시고 온전하신 뜻이 무엇인지 분별하도록 하라 로마서 12:2 — 마음을 새롭게 함으로 변화를 받으라는 말씀처럼, 돈에 대한 생각도 새로워질 수 있습니다."
+        ]
+      }
+    };
+
+    const form = document.getElementById("surveyForm");
+    const resultBox = document.getElementById("resultBox");
+    const warning = document.getElementById("warning");
+
+    function renderQuestions() {
+      questions.forEach((q, index) => {
+        const num = index + 1;
+        const div = document.createElement("div");
+        div.className = "question";
+        div.innerHTML = `
+          <div class="qtext"><span class="qnum">${num}.</span>${q}</div>
+          <div class="options">
+            ${[1,2,3,4,5].map(v => `
+              <label>
+                <input type="radio" name="q${num}" value="${v}">
+                <span>${v}</span>
+              </label>
+            `).join("")}
+          </div>
+        `;
+        form.appendChild(div);
+      });
+
+      const helper = document.createElement("div");
+      helper.className = "helper";
+      helper.textContent = "문항은 의도적으로 섞여 있습니다. 최대한 직감대로 응답해주세요.";
+      form.appendChild(helper);
+
+      const btn = document.createElement("button");
+      btn.type = "submit";
+      btn.className = "btn";
+      btn.textContent = "결과 보기";
+      form.appendChild(btn);
+    }
+
+    function getAnswers() {
+      const answers = {};
+      for (let i = 1; i <= 18; i++) {
+        const checked = document.querySelector(`input[name="q${i}"]:checked`);
+        if (!checked) return null;
+        answers[i] = Number(checked.value);
+      }
+      return answers;
+    }
+
+    function reverseScore(value) {
+      return 6 - value;
+    }
+
+    function calculateScores(answers) {
+      // 책임: 1,4,7,10,13,16
+      const responsibilityIds = [1,4,7,10,13,16];
+
+      // 누림: 2,5,8,11,14,17 / 역채점: 2,5,11
+      const enjoymentIds = [2,5,8,11,14,17];
+      const enjoymentReverse = [2,5,11];
+
+      // 나눔: 3,6,9,12,15,18 / 역채점: 12,15
+      const givingIds = [3,6,9,12,15,18];
+      const givingReverse = [12,15];
+
+      const sumCategory = (ids, reverseIds=[]) => {
+        return ids.reduce((acc, id) => {
+          const value = answers[id];
+          return acc + (reverseIds.includes(id) ? reverseScore(value) : value);
+        }, 0);
+      };
+
+      return {
+        responsibility: sumCategory(responsibilityIds),
+        enjoyment: sumCategory(enjoymentIds, enjoymentReverse),
+        giving: sumCategory(givingIds, givingReverse)
+      };
+    }
+
+    function evaluate(answers) {
+      const scores = calculateScores(answers);
+      const values = Object.values(scores);
+      const max = Math.max(...values);
+      const min = Math.min(...values);
+
+      let resultKey = "reset_alignment";
+
+      if (
+        scores.responsibility >= 22 &&
+        scores.enjoyment >= 22 &&
+        scores.giving >= 22 &&
+        (max - min) <= 5
+      ) {
+        resultKey = "balanced_growth";
+      } else if (
+        scores.responsibility > scores.enjoyment &&
+        scores.responsibility >= scores.giving &&
+        scores.enjoyment <= 19 &&
+        (answers[2] >= 4 || answers[11] >= 4)
+      ) {
+        resultKey = "responsibility_overload";
+      } else if (
+        scores.enjoyment <= 18 &&
+        (answers[2] + answers[11] >= 8)
+      ) {
+        resultKey = "enjoyment_guilt";
+      } else if (
+        scores.enjoyment > scores.responsibility &&
+        scores.enjoyment >= scores.giving &&
+        scores.responsibility <= 18 &&
+        answers[5] >= 4
+      ) {
+        resultKey = "enjoyment_bias";
+      } else if (
+        scores.giving > scores.responsibility &&
+        scores.giving >= scores.enjoyment &&
+        scores.responsibility <= 18
+      ) {
+        resultKey = "giving_idealism";
+      }
+
+      return {
+        scores,
+        totalScore: scores.responsibility + scores.enjoyment + scores.giving,
+        resultKey,
+        result: resultTypes[resultKey]
+      };
+    }
+
+    function renderResult(data) {
+      resultBox.style.display = "block";
+      resultBox.innerHTML = `
+        <div class="result-pill">결과 유형</div>
+        <h2>${data.result.title}</h2>
+        <p class="sub">${data.result.summary}</p>
+
+        <div class="score-grid">
+          <div class="score-item">
+            <div class="label">책임</div>
+            <strong>${data.scores.responsibility}</strong>
+            <small>/ 30</small>
+          </div>
+          <div class="score-item">
+            <div class="label">누림</div>
+            <strong>${data.scores.enjoyment}</strong>
+            <small>/ 30</small>
+          </div>
+          <div class="score-item">
+            <div class="label">나눔</div>
+            <strong>${data.scores.giving}</strong>
+            <small>/ 30</small>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <h3>결과 해석</h3>
+          <p>${data.result.description}</p>
+        </div>
+
+        <div class="note">
+          <strong>지금 필요한 한 걸음</strong><br>
+          ${data.result.coaching}
+        </div>
+
+        <div class="scripture">
+          <strong>묵상 포인트</strong><br>
+          ${data.result.meditation}
+        </div>
+
+        <div class="scripture">
+          <strong>함께 묵상할 말씀</strong><br>
+          ${data.result.scriptures.map(item => `• ${item}`).join("<br>")}
+        </div>
+
+        <div class="closing">
+          하나님은 우리를 돈에 끌려가는 사람으로 부르신 것이 아니라,
+          맡겨진 것을 바르게 다루는 사람으로 부르십니다.
+        </div>
+      `;
+
+      resultBox.scrollIntoView({ behavior: "smooth" });
+    }
+
+function submitToGoogleSheet(answers, data) {
+  if (!WEB_APP_URL || WEB_APP_URL.includes("여기에_배포한")) return;
+
+  const payload = {
+    timestamp: new Date().toISOString(),
+    resultKey: data.resultKey,
+    resultTitle: data.result.title,
+    responsibility: data.scores.responsibility,
+    enjoyment: data.scores.enjoyment,
+    giving: data.scores.giving,
+    totalScore: data.totalScore,
+    answersJson: JSON.stringify(answers)
+  };
+
+  fetch(WEB_APP_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+      "Content-Type": "text/plain;charset=utf-8"
+    },
+    body: JSON.stringify(payload)
+  }).then(() => {
+    console.log("전송 시도 완료");
+  }).catch((err) => {
+    console.error("전송 실패:", err);
+  });
+}
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const answers = getAnswers();
+
+      if (!answers) {
+        warning.style.display = "block";
+        warning.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      warning.style.display = "none";
+      const data = evaluate(answers);
+      renderResult(data);
+      submitToGoogleSheet(answers, data);
+    });
+
+    renderQuestions();
+  </script>
+</body>
+</html>
